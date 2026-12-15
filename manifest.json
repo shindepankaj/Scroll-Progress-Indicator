@@ -1,8 +1,26 @@
 {
   "manifest_version": 3,
   "name": "Scroll Progress Indicator",
-  "version": "1.0.0",
-  "description": "Displays a sleek vertical scroll progress bar and percentage at the top of any webpage.",
+  "version": "1.2.0",
+  "description": "Displays a sleek vertical scroll progress bar and percentage at the top of any webpage, with global and per-site disable controls.",
+  "permissions": ["storage", "activeTab"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scroll Progress Indicator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

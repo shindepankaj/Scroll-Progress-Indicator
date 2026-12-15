@@ -12,12 +12,52 @@
   badge.id = "spi-percentage-badge";
   badge.textContent = "0%";
 
-  document.documentElement.appendChild(container);
-  document.documentElement.appendChild(badge);
-
+  let extensionEnabled = true;
+  let disabledSites = [];
+  let isActive = true;
   let hideTimeout;
 
+  function normalizeDomain(hostname) {
+    return hostname.replace(/^www\./i, "").toLowerCase();
+  }
+
+  const currentDomain = normalizeDomain(window.location.hostname);
+
+  function isSiteBlocked(sites) {
+    return sites.some(
+      (site) => currentDomain === site || currentDomain.endsWith(`.${site}`)
+    );
+  }
+
+  function mount() {
+    if (!container.isConnected) {
+      document.documentElement.appendChild(container);
+    }
+    if (!badge.isConnected) {
+      document.documentElement.appendChild(badge);
+    }
+    updateScrollProgress();
+  }
+
+  function unmount() {
+    clearTimeout(hideTimeout);
+    badge.classList.remove("spi-visible");
+    if (container.isConnected) container.remove();
+    if (badge.isConnected) badge.remove();
+  }
+
+  function evaluateState() {
+    isActive = extensionEnabled && !isSiteBlocked(disabledSites);
+    if (isActive) {
+      mount();
+    } else {
+      unmount();
+    }
+  }
+
   function updateScrollProgress() {
+    if (!isActive) return;
+
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight =
       document.documentElement.scrollHeight -
@@ -44,5 +84,28 @@
 
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
+
+  chrome.storage.local.get(
+    { extensionEnabled: true, disabledSites: [] },
+    (res) => {
+      extensionEnabled = res.extensionEnabled;
+      disabledSites = Array.isArray(res.disabledSites) ? res.disabledSites : [];
+      evaluateState();
+    }
+  );
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (changes.extensionEnabled) {
+      extensionEnabled = changes.extensionEnabled.newValue;
+    }
+    if (changes.disabledSites) {
+      disabledSites = Array.isArray(changes.disabledSites.newValue)
+        ? changes.disabledSites.newValue
+        : [];
+    }
+    if (changes.extensionEnabled || changes.disabledSites) {
+      evaluateState();
+    }
+  });
 })();

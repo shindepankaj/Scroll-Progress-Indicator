@@ -12,7 +12,7 @@
 #spi-progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  background: linear-gradient(90deg, #dc2626, #ef4444);
   transition: width 0.08s ease-out;
 }
 

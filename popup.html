@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scroll Progress Indicator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 260px;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.2);
+      color: #38bdf8;
+    }
+    .status.off {
+      background: rgba(100, 116, 139, 0.25);
+      color: #94a3b8;
+    }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    button.btn-disable {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    button.btn-disable:hover:not(:disabled) {
+      background: #dc2626;
+    }
+    button.btn-enable {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    button.btn-enable:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    button.btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    button.btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+    .divider {
+      height: 1px;
+      background: #1e293b;
+      margin: 12px 0;
+    }
+    .site-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .site-label {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .site-domain {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .disabled-list-section {
+      margin-top: 12px;
+    }
+    .list-title {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .disabled-list {
+      max-height: 96px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .disabled-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .disabled-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 175px;
+    }
+    .remove-btn {
+      width: auto;
+      padding: 1px 6px;
+      font-size: 11px;
+      background: transparent;
+      color: #f87171;
+      border-radius: 4px;
+    }
+    .remove-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Scroll Progress</span>
+    <span id="statusBadge" class="status">Active</span>
+  </div>
+  <button id="toggleBtn" class="btn-disable">Disable Globally</button>
+
+  <div class="divider"></div>
+
+  <div class="site-row">
+    <span class="site-label">Current site:</span>
+    <span id="currentDomain" class="site-domain">—</span>
+  </div>
+  <button id="siteToggleBtn" class="btn-secondary" disabled>Disable on this site</button>
+
+  <div id="disabledListSection" class="disabled-list-section" style="display: none;">
+    <div class="list-title">Disabled sites</div>
+    <div id="disabledList" class="disabled-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
