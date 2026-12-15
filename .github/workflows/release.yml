@@ -26,15 +26,34 @@ jobs:
             exit 1
           fi
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install Terser
+        run: npm install -g terser
+
+      - name: Prepare build directory and minify JavaScript
+        run: |
+          mkdir -p dist
+          cp manifest.json content.css popup.html dist/
+          cp -r icons dist/
+          for file in background.js content.js popup.js; do
+            terser "$file" --compress --mangle -o "dist/$file"
+          done
+
       - name: Package Chrome Extension ZIP
         run: |
           VERSION=$(jq -r '.version' manifest.json)
           ZIP_NAME="scroll-progress-indicator-v${VERSION}.zip"
-          zip -r "$ZIP_NAME" manifest.json background.js content.css content.js popup.html popup.js icons/
-          echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
+          (cd dist && zip -r "../$ZIP_NAME" .)
+          ls -lh "$ZIP_NAME"
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ env.ZIP_NAME }}
+          fail_on_unmatched_files: true
           generate_release_notes: true
