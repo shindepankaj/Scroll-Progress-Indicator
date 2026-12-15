@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Scroll Progress Indicator",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Displays a sleek vertical scroll progress bar and percentage at the top of any webpage, with global and per-site disable controls.",
   "permissions": [
     "storage",
