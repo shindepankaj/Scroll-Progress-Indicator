@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Scroll Progress Indicator",
+  "version": "1.0.0",
+  "description": "Displays a sleek vertical scroll progress bar and percentage at the top of any webpage.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
