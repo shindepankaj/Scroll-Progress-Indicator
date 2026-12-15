@@ -1,0 +1,57 @@
+name: Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Verify tag matches manifest.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          MANIFEST_VERSION=$(jq -r '.version' manifest.json)
+          echo "Tag version: $TAG_VERSION"
+          echo "Manifest version: $MANIFEST_VERSION"
+          if [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "Error: Tag version ($TAG_VERSION) does not match manifest.json version ($MANIFEST_VERSION)."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install Terser
+        run: npm install -g terser
+
+      - name: Prepare build directory and minify JavaScript
+        run: |
+          mkdir -p dist
+          cp manifest.json content.css popup.html dist/
+          cp -r icons dist/
+          for file in background.js content.js popup.js; do
+            terser "$file" --compress --mangle -o "dist/$file"
+          done
+
+      - name: Package Chrome Extension ZIP
+        run: |
+          VERSION=$(jq -r '.version' manifest.json)
+          ZIP_NAME="scroll-progress-indicator-v${VERSION}.zip"
+          (cd dist && zip -r "../$ZIP_NAME" .)
+          echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP_NAME }}
+          generate_release_notes: true
