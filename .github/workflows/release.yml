@@ -14,17 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
-
-      - name: Verify tag matches manifest.json version
-        run: |
-          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
-          MANIFEST_VERSION=$(jq -r '.version' manifest.json)
-          echo "Tag version: $TAG_VERSION"
-          echo "Manifest version: $MANIFEST_VERSION"
-          if [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
-            echo "Error: Tag version ($TAG_VERSION) does not match manifest.json version ($MANIFEST_VERSION)."
-            exit 1
-          fi
+        with:
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -34,22 +25,39 @@ jobs:
       - name: Install Terser
         run: npm install -g terser
 
-      - name: Prepare build directory and minify JavaScript
+      - name: Update manifest.json version and commit to main
         run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          echo "Syncing version: $TAG_VERSION"
+          jq --arg v "$TAG_VERSION" '.version = $v' manifest.json > manifest.tmp.json
+          mv manifest.tmp.json manifest.json
+
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add manifest.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: bump manifest.json version to $TAG_VERSION"
+            git push origin main
+          fi
+
+      - name: Prepare build directory and minify JS
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
           mkdir -p dist
+
           cp manifest.json content.css popup.html dist/
           cp -r icons dist/
+
           for file in background.js content.js popup.js; do
             terser "$file" --compress --mangle -o "dist/$file"
           done
 
+          echo "ZIP_NAME=scroll-progress-indicator-v${TAG_VERSION}.zip" >> "$GITHUB_ENV"
+
       - name: Package Chrome Extension ZIP
         run: |
-          VERSION=$(jq -r '.version' manifest.json)
-          ZIP_NAME="scroll-progress-indicator-v${VERSION}.zip"
           (cd dist && zip -r "../$ZIP_NAME" .)
           ls -lh "$ZIP_NAME"
-          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
