@@ -1,12 +1,10 @@
 # Scroll Progress Indicator (Chrome Extension)
 
-[![Latest Release](https://shields.io)](../../releases/latest)
-
-[![Latest Release](https://shields.io)](../../releases/latest)
-[![Downloads](https://shields.io)](../../releases)
+![GitHub Release](https://img.shields.io/github/v/release/shindepankaj/Scroll-Progress-Indicator)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/shindepankaj/Scroll-Progress-Indicator/total)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Repo Size](https://shields.io)](.)
+![GitHub Repo stars](https://img.shields.io/github/stars/shindepankaj/Scroll-Progress-Indicator)
 
 
 A Manifest V3 Chrome extension that adds a sleek red vertical scroll progress bar and live percentage badge to the top of any webpage, complete with global and per-site disable controls.
