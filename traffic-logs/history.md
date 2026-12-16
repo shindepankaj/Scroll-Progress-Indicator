@@ -4,3 +4,10 @@
 - **Release Downloads (All-Time):** 0 total
   - `v1.2.0` / scroll-progress-indicator-v1.2.0.zip: 0 downloads
 
+## 2026-12-15
+- **Clones:** 37 total (19 unique)
+- **Views:** 2 total (2 unique)
+- **Release Downloads (All-Time):** 2 total
+  - `v1.5.0` / scroll-progress-indicator-v1.5.0.zip: 1 downloads
+  - `v1.4.0` / scroll-progress-indicator-v1.4.0.zip: 1 downloads
+
