@@ -46,3 +46,10 @@
   - `v1.5.0` / scroll-progress-indicator-v1.5.0.zip: 1 downloads
   - `v1.4.0` / scroll-progress-indicator-v1.4.0.zip: 1 downloads
 
+## 2026-12-20
+- **Clones:** 0 total (0 unique)
+- **Views:** 0 total (0 unique)
+- **Release Downloads (All-Time):** 2 total
+  - `v1.5.0` / scroll-progress-indicator-v1.5.0.zip: 1 downloads
+  - `v1.4.0` / scroll-progress-indicator-v1.4.0.zip: 1 downloads
+
